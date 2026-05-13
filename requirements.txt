@@ -1,0 +1,5 @@
+﻿flet
+django
+djangorestframework
+python-dotenv
+django-cors-headers
