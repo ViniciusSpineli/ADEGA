@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from django.db import models, transaction
 from django.db.models import DecimalField, F, Sum
 from django.db.models.functions import Coalesce
@@ -37,11 +38,11 @@ class Usuario(models.Model):
 
 class Pessoa(models.Model):
     class TipoPessoa(models.TextChoices):
-        FISICA = "FISICA", "Pessoa Física"
-        JURIDICA = "JURIDICA", "Pessoa Jurídica"
+        FISICA = "FISICA", "Pessoa F?sica"
+        JURIDICA = "JURIDICA", "Pessoa Jur?dica"
 
     id_pessoa = models.AutoField(primary_key=True, verbose_name="ID da pessoa")
-    nome_razao_social = models.CharField(max_length=200, verbose_name="Nome / Razão Social")
+    nome_razao_social = models.CharField(max_length=200, verbose_name="Nome / Raz?o Social")
     nome_fantasia = models.CharField(
         max_length=200,
         null=True,
@@ -49,38 +50,76 @@ class Pessoa(models.Model):
         verbose_name="Nome fantasia",
     )
     tipo_pessoa = models.CharField(
-        max_length=10,
+        max_length=20,
         choices=TipoPessoa.choices,
         verbose_name="Tipo de pessoa",
     )
     cpf_cnpj = models.CharField(
         max_length=20,
-        unique=True,
         null=True,
         blank=True,
         verbose_name="CPF / CNPJ",
     )
+    rg_ie = models.CharField(max_length=30, null=True, blank=True, verbose_name="RG / IE")
     telefone = models.CharField(max_length=20, null=True, blank=True, verbose_name="Telefone")
     email = models.EmailField(null=True, blank=True, verbose_name="E-mail")
-    endereco = models.CharField(max_length=255, null=True, blank=True, verbose_name="Endereço")
+    whatsapp = models.CharField(max_length=20, null=True, blank=True, verbose_name="WhatsApp")
+    endereco = models.CharField(max_length=255, null=True, blank=True, verbose_name="Endere?o")
+    numero = models.CharField(max_length=20, null=True, blank=True, verbose_name="N?mero")
+    complemento = models.CharField(max_length=100, null=True, blank=True, verbose_name="Complemento")
+    bairro = models.CharField(max_length=100, null=True, blank=True, verbose_name="Bairro")
     cidade = models.CharField(max_length=100, null=True, blank=True, verbose_name="Cidade")
     uf = models.CharField(max_length=2, null=True, blank=True, verbose_name="UF")
     cep = models.CharField(max_length=10, null=True, blank=True, verbose_name="CEP")
-    eh_cliente = models.BooleanField(default=False, verbose_name="É cliente")
-    eh_fornecedor = models.BooleanField(default=False, verbose_name="É fornecedor")
-    eh_empresa = models.BooleanField(default=False, verbose_name="É empresa")
+    eh_cliente = models.BooleanField(default=False, verbose_name="? cliente")
+    eh_fornecedor = models.BooleanField(default=False, verbose_name="? fornecedor")
+    eh_funcionario = models.BooleanField(default=False, verbose_name="? funcion?rio")
+    eh_empresa = models.BooleanField(default=False, verbose_name="? empresa")
+    observacao = models.TextField(null=True, blank=True, verbose_name="Observa??o")
     ativo = models.BooleanField(default=True, verbose_name="Ativo")
+    permite_fiado = models.BooleanField(default=False, verbose_name="Permite fiado")
+    recebe_notificacoes = models.BooleanField(default=True, verbose_name="Recebe notifica??es")
     data_cadastro = models.DateTimeField(auto_now_add=True, verbose_name="Data de cadastro")
-    data_atualizacao = models.DateTimeField(auto_now=True, verbose_name="Data de atualização")
+    data_atualizacao = models.DateTimeField(auto_now=True, verbose_name="Data de atualiza??o")
 
     class Meta:
         db_table = "TAB_PESSOA"
         verbose_name = "Pessoa"
         verbose_name_plural = "Pessoas"
+        ordering = ["nome_razao_social"]
+
+    def clean(self):
+        super().clean()
+
+        if not self.nome_razao_social or not self.nome_razao_social.strip():
+            raise ValidationError({"nome_razao_social": "Nome/Raz?o Social ? obrigat?rio."})
+
+        if not self.tipo_pessoa:
+            raise ValidationError({"tipo_pessoa": "Tipo de pessoa ? obrigat?rio."})
+
+        if self.tipo_pessoa not in {self.TipoPessoa.FISICA, self.TipoPessoa.JURIDICA}:
+            raise ValidationError({"tipo_pessoa": "Tipo de pessoa deve ser FISICA ou JURIDICA."})
+
+        if self.email:
+            try:
+                validate_email(self.email)
+            except ValidationError as exc:
+                raise ValidationError({"email": "Informe um e-mail v?lido."}) from exc
+
+        if self.uf and len(self.uf.strip()) != 2:
+            raise ValidationError({"uf": "UF deve conter exatamente 2 caracteres."})
+
+        if not any([self.eh_cliente, self.eh_fornecedor, self.eh_funcionario, self.eh_empresa]):
+            raise ValidationError(
+                "Marque pelo menos uma classifica??o: Cliente, Fornecedor, Funcion?rio ou Empresa."
+            )
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.nome_razao_social
-
 
 class Item(models.Model):
     id_item = models.AutoField(primary_key=True, verbose_name="ID do item")

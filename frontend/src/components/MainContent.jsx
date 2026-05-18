@@ -1,4 +1,6 @@
-﻿import Produtos from '../pages/Produtos';
+import EntradaMercadoria from '../pages/EntradaMercadoria';
+import Pessoas from '../pages/Pessoas';
+import Produtos from '../pages/Produtos';
 
 function MainContent({ activeKey, activeSection }) {
   if (!activeSection) {
@@ -12,6 +14,14 @@ function MainContent({ activeKey, activeSection }) {
 
   if (activeKey === 'produtos') {
     return <Produtos />;
+  }
+
+  if (activeKey === 'pessoas') {
+    return <Pessoas />;
+  }
+
+  if (activeKey === 'entrada') {
+    return <EntradaMercadoria />;
   }
 
   return (

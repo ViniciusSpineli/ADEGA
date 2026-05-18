@@ -25,7 +25,14 @@ SECRET_KEY = 'django-insecure-idd$memxyn2x3lf23$^b5ks71osf3p$kr8#qd&+gs*o1^h20-@
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "testserver",
+    ".ngrok-free.app",
+    ".ngrok.app",
+    ".ngrok.io",
+]
 
 
 # Application definition
@@ -129,4 +136,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+]
+
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://[a-z0-9-]+\.ngrok-free\.app$",
+    r"^https://[a-z0-9-]+\.ngrok\.app$",
+    r"^https://[a-z0-9-]+\.ngrok\.io$",
 ]

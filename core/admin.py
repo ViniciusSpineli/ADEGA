@@ -29,14 +29,54 @@ class PessoaAdmin(admin.ModelAdmin):
         "nome_razao_social",
         "tipo_pessoa",
         "cpf_cnpj",
-        "eh_cliente",
-        "eh_fornecedor",
-        "eh_empresa",
+        "telefone",
+        "email",
+        "cidade",
+        "uf",
         "ativo",
     )
-    search_fields = ("nome_razao_social", "nome_fantasia", "cpf_cnpj", "email", "telefone")
-    list_filter = ("tipo_pessoa", "eh_cliente", "eh_fornecedor", "eh_empresa", "ativo")
+    search_fields = ("nome_razao_social", "nome_fantasia", "cpf_cnpj", "telefone", "email", "cidade")
+    list_filter = ("tipo_pessoa", "eh_cliente", "eh_fornecedor", "eh_funcionario", "eh_empresa", "ativo", "uf")
     readonly_fields = ("data_cadastro", "data_atualizacao")
+    fieldsets = (
+        (
+            "Informacoes basicas",
+            {
+                "fields": (
+                    "nome_razao_social",
+                    "nome_fantasia",
+                    "tipo_pessoa",
+                    "cpf_cnpj",
+                    "rg_ie",
+                )
+            },
+        ),
+        (
+            "Classificacao",
+            {"fields": ("eh_cliente", "eh_fornecedor", "eh_funcionario", "eh_empresa")},
+        ),
+        (
+            "Contato",
+            {"fields": ("telefone", "email", "whatsapp")},
+        ),
+        (
+            "Endereco",
+            {"fields": ("cep", "endereco", "numero", "complemento", "bairro", "cidade", "uf")},
+        ),
+        (
+            "Observacoes e status",
+            {
+                "fields": (
+                    "observacao",
+                    "ativo",
+                    "permite_fiado",
+                    "recebe_notificacoes",
+                    "data_cadastro",
+                    "data_atualizacao",
+                )
+            },
+        ),
+    )
 
 
 @admin.register(Item)

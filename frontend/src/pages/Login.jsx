@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import Input from '../components/Input';
@@ -19,13 +19,6 @@ function Login() {
   });
 
   const [errors, setErrors] = useState({});
-
-  useEffect(() => {
-    const usuarioLogado = localStorage.getItem('usuarioLogado');
-    if (usuarioLogado) {
-      navigate('/dashboard', { replace: true });
-    }
-  }, [navigate]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -129,3 +122,4 @@ function Login() {
 }
 
 export default Login;
+

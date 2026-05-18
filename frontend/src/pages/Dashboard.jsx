@@ -67,7 +67,7 @@ function Dashboard() {
         />
 
         <section className="dashboard-main">
-          {activeMenu !== 'produtos' ? (
+          {activeMenu !== 'produtos' && activeMenu !== 'pessoas' && activeMenu !== 'entrada' ? (
             <header className="dashboard-main-header">
               <h1>Painel da Adega</h1>
               <p>Gestão inteligente para produtos, pessoas, estoque e vendas.</p>
