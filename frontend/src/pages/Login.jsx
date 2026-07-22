@@ -77,7 +77,7 @@ function Login() {
         </article>
 
         <article className="login-right">
-          <div className="brand">ADEGA DO SIX</div>
+          <div className="brand">ADEGA</div>
           <div className="brand-line" />
 
           <h2>Bem-vindo de volta</h2>

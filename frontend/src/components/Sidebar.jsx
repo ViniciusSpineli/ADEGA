@@ -2,7 +2,7 @@
   return (
     <aside className="sidebar">
       <div className="sidebar-brand-wrap">
-        <p className="sidebar-brand">ADEGA DO SIX</p>
+        <p className="sidebar-brand">ADEGA</p>
         <div className="sidebar-brand-line" />
       </div>
 

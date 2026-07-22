@@ -1158,7 +1158,7 @@ function EntradaMercadoria() {
           </article>
 
           <article className="entrada-decor-card">
-            <p>ADEGA DO SIX</p>
+            <p>ADEGA</p>
             <h4>Lote pronto para conferência e atualização de estoque.</h4>
           </article>
         </aside>

@@ -26,7 +26,7 @@ class LoginView:
         # Campos de formulário
         self.email_field = ft.TextField(
             label="E-mail",
-            hint_text="exemplo@adegadosix.com",
+            hint_text="exemplo@adega.com",
             keyboard_type=ft.KeyboardType.EMAIL,
             bgcolor=COLOR_INPUT_BG,
             border_color=COLOR_BORDER,
@@ -155,7 +155,7 @@ class LoginView:
 
     def build_login_form(self) -> ft.Control:
         logo = ft.Text(
-            "ADEGA DO SIX",
+            "ADEGA",
             color=COLOR_GOLD,
             size=28,
             weight=ft.FontWeight.W_500,
@@ -311,7 +311,7 @@ class LoginView:
 
 
 def main(page: ft.Page):
-    page.title = "ADEGA DO SIX - Login"
+    page.title = "ADEGA - Login"
     page.bgcolor = COLOR_BG
     page.theme_mode = ft.ThemeMode.DARK
 

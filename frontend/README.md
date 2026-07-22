@@ -1,4 +1,4 @@
-﻿# Frontend - ADEGA DO SIX
+﻿# Frontend - ADEGA
 
 Este frontend foi criado com **React + Vite** e fica separado do backend Django.
 
