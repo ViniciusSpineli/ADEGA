@@ -35,8 +35,8 @@ Uma aplicação **full-stack** que separa o backend (Django + Django REST Framew
 <details>
   <summary><b>👥 Pessoas</b></summary>
   <br/>
-  <img alt="Cadastro de clientes, fornecedores e funcionários" src="docs/Pessoas_1.png" width="50%" />
-  <img alt="Cadastro de clientes, fornecedores e funcionários" src="docs/Pessoas_2.png" width="50%" />
+  <img alt="Cadastro de clientes, fornecedores e funcionários" src="docs/Pessoas_1.png" width="100%" />
+  <img alt="Cadastro de clientes, fornecedores e funcionários" src="docs/Pessoas_2.png" width="100%" />
 </details>
 
 <details>
